@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Farmer Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f9f9f9; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 20px; min-height: 100vh; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 2px solid #4CAF50; padding-bottom: 20px; }
+        .logout { color: red; text-decoration: none; font-weight: bold; }
+        h2 { color: #333; margin-top: 30px; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+        .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+        canvas { max-height: 300px; }
+        .crop-list, .order-list { background: #f5f5f5; padding: 15px; border-radius: 5px; }
+        .item { padding: 10px; background: white; margin: 8px 0; border-left: 4px solid #4CAF50; border-radius: 3px; }
+        .actions { margin-top: 30px; }
+        .actions a { display: inline-block; margin-right: 10px; padding: 10px 15px; background: #4CAF50; color: white; text-decoration: none; border-radius: 4px; }
+        .actions a:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚜 Farmer Dashboard</h1>
+            <div>
+                <p>Welcome, <strong>{{ farmer.name }}</strong> ({{ farmer.location }})</p>
+                <a href="/logout?sid={{ sid }}" class="logout">Logout</a>
+            </div>
+        </div>
+
+        <h2>📊 Sales Analytics</h2>
+        <div class="charts">
+            <div>
+                <h3>Crop Sales</h3>
+                <canvas id="cropSalesChart"></canvas>
+            </div>
+            <div>
+                <h3>Monthly Income</h3>
+                <canvas id="monthlyIncomeChart"></canvas>
+            </div>
+            <div>
+                <h3>Profit Per Crop</h3>
+                <canvas id="profitChart"></canvas>
+            </div>
+        </div>
+
+        <h2>🌾 My Crops</h2>
+        <div class="crop-list">
+            {% if crops %}
+                {% for crop in crops %}
+                <div class="item">{{ crop.name }} - {{ crop.quantity }}kg @ ₹{{ crop.price }}/kg (Harvest: {{ crop.harvest_date }})</div>
+                {% endfor %}
+            {% else %}
+                <p>No crops added yet.</p>
+            {% endif %}
+        </div>
+
+        <h2>📦 Orders Received</h2>
+        <div class="order-list">
+            {% if orders %}
+                {% for order in orders %}
+                <div class="item">Order #{{ order.id }}: {{ order.quantity }}kg - <strong>{{ order.status }}</strong></div>
+                {% endfor %}
+            {% else %}
+                <p>No orders yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="actions">
+            <a href="/farmer/add-crop?sid={{ sid }}">➕ Add New Crop</a>
+            <a href="/farmer/waste-alert?sid={{ sid }}">🚨 Report Waste</a>
+        </div>
+
+        <script>
+            const cropSalesCtx = document.getElementById('cropSalesChart').getContext('2d');
+            new Chart(cropSalesCtx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys({{ crop_sales | tojson }}),
+                    datasets: [{
+                        label: 'Sales (₹)',
+                        data: Object.values({{ crop_sales | tojson }}),
+                        backgroundColor: '#4CAF50'
+                    }]
+                },
+                options: { responsive: true }
+            });
+
+            const incomeCtx = document.getElementById('monthlyIncomeChart').getContext('2d');
+            new Chart(incomeCtx, {
+                type: 'line',
+                data: {
+                    labels: Object.keys({{ monthly_income | tojson }}),
+                    datasets: [{
+                        label: 'Income (₹)',
+                        data: Object.values({{ monthly_income | tojson }}),
+                        borderColor: '#2196F3',
+                        fill: false
+                    }]
+                },
+                options: { responsive: true }
+            });
+
+            const profitCtx = document.getElementById('profitChart').getContext('2d');
+            new Chart(profitCtx, {
+                type: 'pie',
+                data: {
+                    labels: Object.keys({{ profit_per_crop | tojson }}),
+                    datasets: [{
+                        data: Object.values({{ profit_per_crop | tojson }}),
+                        backgroundColor: ['#4CAF50', '#2196F3', '#FF9800']
+                    }]
+                },
+                options: { responsive: true }
+            });
+        </script>
+    </div>
+</body>
+</html>
+
+    <script>
+        const cropSalesCtx = document.getElementById('cropSalesChart').getContext('2d');
+        new Chart(cropSalesCtx, {
+            type: 'bar',
+            data: {
+                labels: Object.keys({{ crop_sales | tojson }}),
+                datasets: [{
+                    label: 'Sales',
+                    data: Object.values({{ crop_sales | tojson }})
+                }]
+            }
+        });
+
+        const incomeCtx = document.getElementById('monthlyIncomeChart').getContext('2d');
+        new Chart(incomeCtx, {
+            type: 'line',
+            data: {
+                labels: Object.keys({{ monthly_income | tojson }}),
+                datasets: [{
+                    label: 'Income',
+                    data: Object.values({{ monthly_income | tojson }})
+                }]
+            }
+        });
+
+        const profitCtx = document.getElementById('profitChart').getContext('2d');
+        new Chart(profitCtx, {
+            type: 'pie',
+            data: {
+                labels: Object.keys({{ profit_per_crop | tojson }}),
+                datasets: [{
+                    data: Object.values({{ profit_per_crop | tojson }})
+                }]
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Crop</title>
+</head>
+<body>
+    <h1>➕ Add Crop</h1>
+    <form action="/farmer/add-crop" method="post">
+        <input type="hidden" name="sid" value="{{ sid }}">
+        <label>Crop Name: <input type="text" name="name" required></label><br>
+        <label>Quantity (kg): <input type="number" name="quantity" required></label><br>
+        <label>Price (₹/kg): <input type="number" step="0.01" name="price" required></label><br>
+        <button type="submit">Add</button>
+    </form>
+    <a href="/farmer?sid={{ sid }}">Back</a>
+</body>
+</html>

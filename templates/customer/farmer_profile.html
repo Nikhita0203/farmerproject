@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Farmer Profile</title>
+</head>
+<body>
+    <h1>👨‍🌾 Farmer Profile: {{ farmer.name }}</h1>
+    <p>Location: {{ farmer.location }}</p>
+    <p>Total Sales: ₹{{ total_sales }}</p>
+    <p>Order Completion Rate: {{ completion_rate }}%</p>
+    <p>Trust Indicator: {{ trust_indicator }}</p>
+
+    <h2>Crops</h2>
+    <ul>
+        {% for crop in crops %}
+        <li>{{ crop.name }} - Harvest: {{ crop.harvest_date }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Crop Lifecycle</h2>
+    <p>Harvest Date → Storage → Dispatch → Delivery</p>
+
+    <a href="/customer?sid={{ sid }}">Back</a>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Waste Alert</title>
+</head>
+<body>
+    <h1>🚨 Waste Alert</h1>
+    <form action="/farmer/waste-alert" method="post">
+        <input type="hidden" name="sid" value="{{ sid }}">
+        <label>Crop Type: <input type="text" name="crop_type" required></label><br>
+        <label>Spoiled Quantity: <input type="number" name="quantity" required></label><br>
+        <label>Period: 
+            <select name="period">
+                <option value="today">Today</option>
+                <option value="this month">This Month</option>
+            </select>
+        </label><br>
+        <button type="submit">Report</button>
+    </form>
+    <a href="/farmer?sid={{ sid }}">Back</a>
+</body>
+</html>

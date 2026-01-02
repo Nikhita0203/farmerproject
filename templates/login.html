@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 400px; margin: 0 auto; }
+        .credentials { background: #f0f0f0; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        .credentials h3 { margin-top: 0; }
+        .credentials p { margin: 5px 0; font-size: 14px; }
+        form { background: #fff; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        label { display: block; margin: 10px 0; }
+        input, select { padding: 8px; width: 100%; box-sizing: border-box; }
+        button { padding: 10px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; width: 100%; margin-top: 10px; }
+        button:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚜 Farm to Market Login</h1>
+        
+        <div class="credentials">
+            <h3>Demo Credentials:</h3>
+            <p><strong>Farmer:</strong> username: farmer1, password: pass</p>
+            <p><strong>Farmer:</strong> username: farmer2, password: pass</p>
+            <p><strong>Customer:</strong> username: customer1, password: pass</p>
+            <p><strong>Customer:</strong> username: fert1, password: pass</p>
+            <p><strong>Admin:</strong> username: admin1, password: pass</p>
+        </div>
+
+        <form action="/login" method="post">
+            <label>Username: 
+                <input type="text" name="username" required autofocus>
+            </label>
+            <label>Password: 
+                <input type="password" name="password" required>
+            </label>
+            <label>Role:
+                <select name="role" required>
+                    <option value="farmer">Farmer</option>
+                    <option value="customer">Customer</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </label>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Browse Crops</title>
+</head>
+<body>
+    <h1>🛒 Browse Crops</h1>
+    <ul>
+        {% for crop in crops %}
+        <li>
+            {{ crop.name }} - {{ crop.quantity }}kg @ ₹{{ crop.price }}/kg
+            <a href="/customer/farmer_profile/{{ crop.farmer_id }}">View Farmer</a>
+            <form action="/customer/order/{{ crop.id }}" method="post" style="display:inline;">
+                <input type="number" name="quantity" min="1" max="{{ crop.quantity }}" required>
+                <button type="submit">Order</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+    <a href="/">Logout</a>
+</body>
+</html>
